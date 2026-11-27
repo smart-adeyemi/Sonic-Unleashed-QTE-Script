@@ -14,9 +14,6 @@ import pyaudio
 import wave  
    
 
-
-#import cProfile
-
 # Function to press a button on the virtual gamepad
 def button_press(press, buttons, gamepad):
     press = press[0]  # Remove the number suffix (e.g., 'square69' -> 's')
@@ -96,9 +93,9 @@ def process_current(buttons, gamepad, region):
                     logs.append(f'\nOrder pressed: {list(order.keys())}\n\n')
                     logs.append(f'-----------------------------------------------------------------------------------------\n\n')
 
-                time.sleep(0.4) # Forced wait. Without it script fucks up scenerios with 2 QTEs in a row. Teseted in Empire City DLC Act 1
+                time.sleep(0.4) # Forced wait. Without it the script messes up scenerios with 2 QTEs in a row. Teseted in Empire City DLC Act 1
                                 # Mistakes 3rd button in the first QTE with the fourth button in the next one.
-                                # Takes about 23 frames (less than half a second) between the last button press, and that button faidn away
+                                # Takes about 23 frames (less than half a second) between the last button press, and that button fading away
                                 
 
                 # Clear current and reset searched
@@ -140,7 +137,7 @@ def setup(script_dir):
     images = {} # Where button images are stored
     gamepad  = None # Virtual controller that performs QTEs
     num_found = {} # Stores total buttons found during operation
-    searched = {} # Track if each button has been searched (0 = searched, 1 = searched)
+    searched = {} # Track if each button has been searched (0 = not searched, 1 = searched)
     logs = [] # You can see script info in the file QTE_logs
     button_type = None
 
@@ -310,8 +307,6 @@ def main():
     watcher = KeyboardWatcher()
     watcher.start(partial(Stop, stop_event))
 
-    #input_thread = threading.Thread(target=listen_for_input, args=(stop_event,), daemon=True)
-    #input_thread.start()
 
     # Create a thread pool for parallel button detection
     with ThreadPoolExecutor(max_workers=len(images)) as executor:
